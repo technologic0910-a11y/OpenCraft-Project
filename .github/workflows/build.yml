@@ -1,0 +1,37 @@
+name: Build OpenCraft APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and Setup
+        run: |
+          unzip -o *.zip
+          mkdir -p Packages Assets/Editor
+          echo '{"dependencies":{"com.unity.ugui":"1.0.0","com.unity.modules.physics":"1.0.0","com.unity.modules.ui":"1.0.0"}}' > Packages/manifest.json
+          cat << 'EOF' > Assets/Editor/Setup.cs
+          using UnityEditor;
+          using UnityEngine;
+          public class Setup {
+            [InitializeOnLoadMethod]
+            static void Init() {
+              PlayerSettings.productName = "OpenCraft";
+              PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.opencraft.game");
+              Texture2D icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/icon.png");
+              if (icon != null) PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new Texture2D[] { icon });
+            }
+          }
+          EOF
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          androidExportType: androidPackage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenCraft-APK
+          path: build/Android
