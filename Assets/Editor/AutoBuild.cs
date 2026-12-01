@@ -15,7 +15,7 @@ public class AutoBuild
         PlayerSettings.productName = "OpenCraft";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.opencraft.game");
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
-        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel33;
+        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
         EditorUserBuildSettings.buildAppBundle = false;
 
         // 2. Create and save a real MainScene.unity file so BuildPlayer has a scene to compile
