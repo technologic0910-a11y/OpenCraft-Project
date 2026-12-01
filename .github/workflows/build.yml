@@ -26,7 +26,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
           targetPlatform: Android
-          unityVersion: 2022.3.20f1
+          customImage: unityci/editor:ubuntu-2022.3.20f1-android-3
           buildName: opencraft
           androidExportType: androidPackage
 
