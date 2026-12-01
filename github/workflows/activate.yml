@@ -1,7 +1,8 @@
-name: Get License
-on: [workflow_dispatch]
+name: Build OpenCraft APK
+on: [push, workflow_dispatch]
+
 jobs:
-  activate:
+  get-license:
     runs-on: ubuntu-latest
     steps:
       - uses: game-ci/unity-request-activation-file@v2
