@@ -70,3 +70,4 @@ public class PlayerController : MonoBehaviour {
             world.SetBlock(hit.point+hit.normal*.05f,BlockRegistry.CreativeBlocks[0]);
     }
 }
+
