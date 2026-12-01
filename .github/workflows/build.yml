@@ -19,10 +19,10 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         run: |
           mkdir -p "$HOME/.local/share/unity3d/Unity" /root/.local/share/unity3d/Unity /usr/share/unity3d/config
-          printf '%s' "$UNITY_LICENSE" > "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf"
+          printf '%s' "$UNITY_LICENSE" | tr -d ' \n\r' | base64 -d > "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf"
           cp "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" /root/.local/share/unity3d/Unity/Unity_lic.ulf
           cp "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" /usr/share/unity3d/config/Unity_lic.ulf
-          unity-editor -batchmode -nographics -quit -manualLicenseFile "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" -logFile - || true
+          head -n 2 "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf"
 
       - name: BuildAPK
         run: |
