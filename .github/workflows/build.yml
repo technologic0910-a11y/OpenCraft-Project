@@ -27,7 +27,7 @@ jobs:
       - name: BuildAPK
         run: |
           mkdir -p build/Android
-          xvfb-run -a unity-editor -batchmode -nographics -noUpm -quit -projectPath . -buildTarget Android -logFile - -executeMethod AutoBuild.BuildAndroid
+          xvfb-run -a unity-editor -batchmode -nographics -quit -projectPath . -buildTarget Android -logFile - -executeMethod AutoBuild.BuildAndroid
 
       - name: UploadAPK
         uses: actions/upload-artifact@v4
