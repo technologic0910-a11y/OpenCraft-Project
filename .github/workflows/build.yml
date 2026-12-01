@@ -1,4 +1,4 @@
-name: Build OpenCraft APK
+name: BuildOpenCraftAPK
 on:
   push:
     branches: [ main ]
@@ -6,31 +6,23 @@ on:
 
 jobs:
   buildForAndroid:
-    name: Build Android APK
+    name: BuildAndroidAPK
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Cache Library
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: |
-            Library-Android-
-
-      - name: Build Android APK
+      - name: BuildAndroidAPK
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
           targetPlatform: Android
-          customImage: unityci/editor:ubuntu-2022.3.20f1-android-3
+          unityVersion: 2022.3.20f1
           buildName: opencraft
           androidExportType: androidPackage
 
-      - name: Upload APK Artifact
+      - name: UploadAPK
         uses: actions/upload-artifact@v4
         with:
           name: opencraft-android-apk
