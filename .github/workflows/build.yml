@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: unityci/editor:ubuntu-2022.3.20f1-android-3
+      options: --shm-size=2g
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,12 +23,11 @@ jobs:
           printf '%s' "$UNITY_LICENSE" | tr -d ' \n\r' | base64 -d > "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf"
           cp "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" /root/.local/share/unity3d/Unity/Unity_lic.ulf
           cp "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" /usr/share/unity3d/config/Unity_lic.ulf
-          head -n 2 "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf"
 
       - name: BuildAPK
         run: |
           mkdir -p build/Android
-          unity-editor -batchmode -nographics -quit -projectPath . -buildTarget Android -logFile - -executeMethod AutoBuild.BuildAndroid
+          xvfb-run -a unity-editor -batchmode -nographics -noUpm -quit -projectPath . -buildTarget Android -logFile - -executeMethod AutoBuild.BuildAndroid
 
       - name: UploadAPK
         uses: actions/upload-artifact@v4
