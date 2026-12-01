@@ -33,4 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: opencraft-android-apk
-          path: build/Android
+          path: build/Android/opencraft.apk
+          if-no-files-found: error
